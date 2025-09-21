@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Mapa de Voos</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <style>
+    #map { height: 100vh; }
+    .plane-icon {
+      width: 24px;
+      height: 24px;
+      background: url('plane.png') no-repeat center center;
+      background-size: contain;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Inicializa mapa
+    const map = L.map('map').setView([0, 0], 2);
+
+    // Adiciona camada base
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Exemplo de chamada à API OpenSky (pública)
+    async function getFlights() {
+      const url = "https://opensky-network.org/api/states/all";
+      const res = await fetch(url);
+      const data = await res.json();
+
+      data.states.slice(0, 20).forEach(flight => {
+        const lat = flight[6];
+        const lon = flight[5];
+        if(lat && lon){
+          L.marker([lat, lon]).addTo(map)
+            .bindPopup(`<b>Voo:</b> ${flight[1] || "Desconhecido"}<br>
+                        <b>Origem:</b> ${flight[2] || "N/A"}<br>
+                        <b>Altitude:</b> ${flight[7] || "?"} m`);
+        }
+      });
+    }
+
+    getFlights();
+    setInterval(getFlights, 15000); // atualiza a cada 15s
+  </script>
+</body>
+</html>
