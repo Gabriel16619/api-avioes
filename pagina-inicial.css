@@ -1,0 +1,33 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+header{
+    display: flex;
+    height: 189px;
+    width: 100vw;
+}
+.logo img{
+    width: 352px;
+    height: 235px;
+   border-radius: 143;
+   border-radius: 143;
+}
+.buttons{
+    display: flex;
+    height: 66px;
+    align-items: center;
+    justify-content: center;
+    width: 177px;
+    text-align: center;
+    color: white;
+}
+.btn-nav{
+    display: flex;
+    height: 66px;
+    width: 177px;
+    background-color: rgb(23, 144, 243);
+    text-align: center;
+    color: white;
+}
