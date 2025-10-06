@@ -3,31 +3,161 @@
     padding: 0;
     box-sizing: border-box;
 }
+
+
+
+:root{
+    --primary-color: white;
+    --secundary-color: rgb(18, 123, 155);
+    --default-shadow: 0 4px 6px #0004;
+    --default-padding: 0 40px;
+}
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: "Poppins", sans-serif;
+    background-color: pink;
+}
 header{
+    height: 90px;
+    width: 100%;
+    top: 60px;
     display: flex;
-    height: 189px;
-    width: 100vw;
-}
-.logo img{
-    width: 352px;
-    height: 235px;
-   border-radius: 143;
-   border-radius: 143;
-}
-.buttons{
-    display: flex;
-    height: 66px;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    width: 177px;
-    text-align: center;
-    color: white;
+    padding: var(--default-padding);
+    background-color: white;
+    z-index: 999;
 }
-.btn-nav{
+.logo{
     display: flex;
-    height: 66px;
-    width: 177px;
-    background-color: rgb(23, 144, 243);
-    text-align: center;
-    color: white;
+    flex-direction: column;
+    height: 235px;
+    width: 352px;
 }
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+.menu {
+    position: absolute;
+    left: 38%;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+     justify-content: center;
+   font-size: 40px;
+}
+ul,ol,li{
+    list-style: none;
+}
+header li {
+    padding: 5px 10px;
+    transition: 0.5s;
+}
+header li:hover{
+    background-color: var(--secundary-color);
+    box-shadow: var(--default-shadow);
+}
+section{
+    height: 509px;
+    background-color: rgb(92, 192, 201);
+}
+.home{
+    height: 700px;
+    background-image: url(./figma-avião/Airplane-PNG-Photo.png);
+    background-position:  200px -180px;
+    background-size: 50%;
+    background-repeat: no-repeat;
+    display: grid;
+}
+.container-aviao{
+    display: flex;
+}
+.retanguloFundo{
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    right: 20%;
+    top: 180px;
+    height: 500px;
+}
+h2{
+    color: white;
+    position: absolute;
+    left: 63%;
+    top: 300px;
+    font-size: 40px;
+   
+}
+h3{
+    color: white;
+    position: absolute;
+    top: 350px;
+    left: 48%;
+    white-space: pre-wrap;
+    font-size: 40px;
+    
+}
+.container-aviao2{
+    height: 800px;
+    background-image: url(./figma-avião/Airplane-Transparent-Background-PNG.png);
+    background-position:  70% 30%;
+    background-size: 55%;
+    background-repeat: no-repeat;
+    display: grid;
+    background-color: rgb(3, 3, 70);
+}
+.retanguloFundo2{
+    height: 500px;
+    display: flex;
+    position: absolute;
+    top: 45%;
+    left: 10%;
+}
+h4{
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 16%;
+    font-size: 40px;
+}
+h5{
+    color: white;
+    position: absolute;
+    top: 54%;
+    left: 7%;
+    white-space: pre-wrap;
+    font-size: 35px;
+
+}
+.sessao-principal{
+    background-color: white;
+}
+h6{
+    font-size: 40px;
+    position: absolute;
+    margin-top: auto;
+    left: 100px;
+    top: 85%;
+}
+.icone-aviao{
+    position: absolute;
+    top: 85%;
+    left: 1%;
+}
+.container1{
+    position: absolute;
+    top: 100%;
+    left: 10%;
+    width: 25%;
+    height: 25%;
+    background-color: tomato;
+    border: 3px solid black;
+}
+
+
+
